@@ -58,8 +58,9 @@ def process(cmd_list:list[str]):
             print(environ.get(cmd_list[1]))
     elif git_cmd == 'init':
         #TODO
-        subprocess.run(["git"] + cmd_list)
-        registration.register_accounts()
+        registration.init_git_project('test_project')
+        # subprocess.run(["git"] + cmd_list)
+        # registration.register_accounts()
     elif git_cmd == 'test':
         #TODO
         x = subprocess.run([ 'git', 'remote', 'get-url', '--all', 'origin'], text=True, capture_output=True).stdout
