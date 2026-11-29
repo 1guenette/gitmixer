@@ -69,8 +69,9 @@ def register_accounts(accounts: list, admin: bool = True ):
                         capture_output=True,
                     )
 
+#Sets random account for commit author anonymization
 def set_account(origin: str):
-    loc = randint(0,len(accounts)-1) #TODO: Re-enable when registration is resolved
+    loc = randint(0,len(accounts)-1)
     cmd = ['git','remote', 'set-url', 'origin', f'https://{accounts[loc]['username']}:{accounts[loc]['pat']}@{origin}']
     logging.info(f"SETTING ACCOUNT {accounts[loc]['username']}")
     subprocess.run(cmd)
