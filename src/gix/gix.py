@@ -19,7 +19,6 @@ def main():
     # user = g.get_user().login
     # # Forward all commands for git
     
-    
     parser.add_argument(
         "arg",
         nargs=argparse.REMAINDER,
@@ -64,6 +63,5 @@ def process(cmd_list:list[str]):
         subprocess.run(['git', 'config', '--global', 'user.name', '"' + os.environ.get('OG_USERNAME') + '"' ])
         subprocess.run(['git', 'config', '--global', 'user.email', '"' + os.environ.get('OG_EMAIL') + '"'])
         subprocess.run(["git"] + cmd_list)
-        
     else:
         subprocess.run(["git"] + cmd_list)
