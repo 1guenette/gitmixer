@@ -49,7 +49,6 @@ def process(cmd_list:list[str]):
         subprocess.run(['git', 'config', '--global', 'user.email', account_email])
         subprocess.run(['git', 'commit', '--amend', f'--author={account_id} <{account_email}>', '--no-edit'])
     elif git_cmd == 'config':
-        print("TEST")
         cfg = cmd_list[0]
         key = cmd_list[1]
         val = cmd_list[2]
@@ -61,9 +60,10 @@ def process(cmd_list:list[str]):
         #TODO
         subprocess.run(["git"] + cmd_list)
         registration.register_accounts()
-    elif git_cmd == 'push':
+    elif git_cmd == 'test':
         #TODO
-        subprocess.run(["git"] + cmd_list)
+        x = subprocess.run([ 'git', 'remote', 'get-url', '--all', 'origin'], text=True, capture_output=True).stdout
+        print(x)
     elif git_cmd == 'reset_gix':
         #TODO
         subprocess.run(['git', 'config', '--global', 'user.name', '"' + os.environ.get('OG_USERNAME') + '"' ])
