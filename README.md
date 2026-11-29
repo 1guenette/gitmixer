@@ -153,3 +153,9 @@ rm -rf build/ dist/
 python3 -m pip install --upgrade build
 python3 -m build
 twine upload --repository gix dist/* --verbose
+
+
+
+
+# Create a remote repository from the current directory
+$ gh repo create my-project --private --source=. --remote=upstream

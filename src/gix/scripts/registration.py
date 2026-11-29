@@ -21,10 +21,8 @@ ACCOUNT_MASTER = list(filter(lambda x: x['username'] == owner_uname,  accounts))
 def init_info():
     ['git','remote', 'set-url', 'origin', f'https://{accounts[loc]['username']}:{accounts[loc]['pat']}@{origin}']
 
-def register_accounts(accounts: list, admin: bool = True ):
+def register_accounts(accounts:list = accounts, admin: bool = True ):
     register_list = list(filter(lambda x: x['username'] != ACCOUNT_MASTER['username'], accounts))
-    print("HAHAHAHA")
-    print(ACCOUNT_MASTER)
 
     #Login with primary account
     primary_login_cmd = ['echo', f'{ACCOUNT_MASTER['pat']}', '|',  'gh', 'auth', 'login', '--with-token']

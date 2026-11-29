@@ -9,7 +9,7 @@ import random
 import string
 import random
 from .scripts import registration
-
+from os import environ
 def main():
     parser = argparse.ArgumentParser(prog="gix", description="Git mixer utility")
 
@@ -39,8 +39,6 @@ def process(cmd_list:list[str]):
     git_cmd = cmd_list[0]
     account_id = random_id_generator()
     account_email = f'{account_id}@{account_id}.com'
-    print(account_id)
-    print(account_email)
     if git_cmd == 'commit':
         #TODO
         account_id = random_id_generator()
@@ -50,11 +48,19 @@ def process(cmd_list:list[str]):
         subprocess.run(['git', 'config', '--global', 'user.name', account_id])
         subprocess.run(['git', 'config', '--global', 'user.email', account_email])
         subprocess.run(['git', 'commit', '--amend', f'--author={account_id} <{account_email}>', '--no-edit'])
-        # subprocess.run(['git', 'config', '--global', 'user.name', '"' + os.environ.get('OG_USERNAME') + '"' ])
-        # subprocess.run(['git', 'config', '--global', 'user.email', '"' + os.environ.get('OG_EMAIL') + '"'])
+    elif git_cmd == 'config':
+        print("TEST")
+        cfg = cmd_list[0]
+        key = cmd_list[1]
+        val = cmd_list[2]
+        if cfg == "set" and key in ['hide_author', 'local']:
+            os.environ[cmd_list] = val
+        elif cfg == 'get':
+            print(environ.get(cmd_list[1]))
     elif git_cmd == 'init':
         #TODO
         subprocess.run(["git"] + cmd_list)
+        registration.register_accounts()
     elif git_cmd == 'push':
         #TODO
         subprocess.run(["git"] + cmd_list)
