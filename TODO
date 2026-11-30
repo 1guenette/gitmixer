@@ -1,6 +1,6 @@
 
 - gix init function
-
+- move settion .env to /tmp file to mutate separately
 --------------------------------Needed?
 steps for each account
     - ssh-keygen
