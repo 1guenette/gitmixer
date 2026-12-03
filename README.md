@@ -2,7 +2,7 @@
 An open-source terminal library for anonymizing programming contributions 
 
 # Our mission
-In an age of mass surveillance. Developers, hackers, researchers, and activists are vulnerable to draconian laws that lack the understanding software development and research making up the very work they persue.
+In an age of mass surveillance. Developers, hackers, researchers, and activists are vulnerable to draconian laws that lack the understanding software development and research making up the very work they pursue.
 These proseuction become far more frequent as more information gets tracked across major institutions and big tech companies amendable to
 any demands of government institutions. While this is well known among online instutions like social media and user tracking, software repositories are no different.
 The vast majority of developer projects are tracked by either Github (owned by Microsoft) or Gitlab (owned by Google) presenting little trust developer privacy.
