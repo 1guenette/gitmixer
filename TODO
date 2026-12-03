@@ -1,5 +1,6 @@
 
-- gix init function
+- Preserver original git username and email 
+- fix multi-invite edge case
 - move settion .env to /tmp file to mutate separately
 --------------------------------Needed?
 steps for each account

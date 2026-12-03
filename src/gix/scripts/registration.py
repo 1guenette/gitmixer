@@ -21,7 +21,8 @@ ACCOUNT_MASTER = list(filter(lambda x: x['username'] == owner_uname,  accounts))
 def init_info():
     ['git','remote', 'set-url', 'origin', f'https://{accounts[loc]['username']}:{accounts[loc]['pat']}@{origin}']
 
-def register_accounts(accounts:list = accounts, admin: bool = True ):
+
+def init_account_collab(repo: str, accounts:list = accounts, admin: bool = True ):
     register_list = list(filter(lambda x: x['username'] != ACCOUNT_MASTER['username'], accounts))
 
     #Login with primary account
@@ -32,15 +33,18 @@ def register_accounts(accounts:list = accounts, admin: bool = True ):
     #TODO: Randomize original owner boolean
     for account in register_list:
         logging.info(f"-----Registering {account['username']}")
+  
+        # ##TODO: set project                                                                '/repos/1guenette/test_project.git/collaborators/gix-user'
+        cmd = ['gh', 'api', '--method', 'PUT', '-H', 'Accept: application/vnd.github+json', f'/repos/{repo[:-4]}/collaborators/{account['username']}'] 
 
-        #Invite cmd
-        cmd = ['gh', 'api', '--method', 'PUT', '-H', 'Accept: application/vnd.github+json', f'/repos/1guenette/gitmixer/collaborators/{account['username']}', '-f' 'permission=admin'] ##TODO: set project
         try:
-            subprocess.run(cmd, text=True, capture_output=False)
+            x = subprocess.run(cmd, text=True, capture_output=True)
+            print(x)
         except Exception as e:
             logging.error(f'ERR: {account['username']} {e}')
         
     subprocess.run(primary_login_cmd)
+    # Traverse through accounts and accept invite
     for account in register_list:
         #Login to secondary account
         result = subprocess.run(
@@ -59,14 +63,22 @@ def register_accounts(accounts:list = accounts, admin: bool = True ):
         )
         ##TODO: implement error handling
         invites = json.loads(result_invite.stdout)#[0].get('id')
-        if(len(invites) >0):
-            proj_id = invites[0].get('id')
-            result_account = subprocess.run(
+        #if(len(invites) >0):
+        for inv in invites: ##TODO: accept only invite that was just created
+            #TODO: filter by only gix invite
+            proj_id = inv.get('id')
+            print(f'ACCEPTING INVITE {proj_id}')
+            subprocess.run(
                         ['gh', 'api', '--method', 'PATCH', f'user/repository_invitations/{proj_id}'],
                         text=True,
                         capture_output=True,
                     )
+            print(f"{account['username']} ACCEPTED INVITE")
+            print("XXXX____")
 
+def init_git_project(project_name: str):
+   cmd = [ 'gh', 'repo', 'create', project_name, '--public', '--source=.', '--remote=origin']
+   subprocess.run(cmd)
 #Sets random account for commit author anonymization
 def set_account(origin: str):
     loc = randint(0,len(accounts)-1)

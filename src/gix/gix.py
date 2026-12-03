@@ -10,6 +10,8 @@ import string
 import random
 from .scripts import registration
 from os import environ
+from dotenv import get_key, set_key
+ENV_PATH = '.env'
 def main():
     parser = argparse.ArgumentParser(prog="gix", description="Git mixer utility")
 
@@ -43,28 +45,38 @@ def process(cmd_list:list[str]):
         #TODO
         account_id = random_id_generator()
         account_email = f'{account_id}@{account_id}.com'
-        registration.set_account('github.com/1guenette/gitmixer.git')
+        print("--------")
+        print(get_key(ENV_PATH, "REPO"))
+        registration.set_account('github.com/' + get_key(ENV_PATH, "REPO"))
         subprocess.run(["git"] + cmd_list)
         subprocess.run(['git', 'config', '--global', 'user.name', account_id])
         subprocess.run(['git', 'config', '--global', 'user.email', account_email])
         subprocess.run(['git', 'commit', '--amend', f'--author={account_id} <{account_email}>', '--no-edit'])
     elif git_cmd == 'config':
-        cfg = cmd_list[0]
-        key = cmd_list[1]
+        cfg = cmd_list[1]
+        key = cmd_list[2]
         val = cmd_list[2]
         if cfg == "set" and key in ['hide_author', 'local']:
-            os.environ[cmd_list] = val
+            set_key(ENV_PATH, key, val)
         elif cfg == 'get':
-            print(environ.get(cmd_list[1]))
+            #print(environ.get(key))
+            print(get_key(ENV_PATH, key))
     elif git_cmd == 'init':
-        #TODO
+        subprocess.run(["git"] + cmd_list)
         registration.init_git_project('test_project')
-        # subprocess.run(["git"] + cmd_list)
-        # registration.register_accounts()
+        remote_branch = subprocess.run([ 'git', 'remote', 'get-url', '--all', 'origin'], text=True, capture_output=True).stdout 
+        print("PROJECT: " + remote_branch)
+        repo = remote_branch[remote_branch.index(".com/")+5:].strip()
+        print("REPO: " + repo)
+        set_key(ENV_PATH, 'REPO', repo)
+        registration.init_account_collab(repo=repo)
     elif git_cmd == 'test':
-        #TODO
-        x = subprocess.run([ 'git', 'remote', 'get-url', '--all', 'origin'], text=True, capture_output=True).stdout
-        print(x)
+        #x = subprocess.run([ 'git', 'remote', 'get-url', '--all', 'origin'], text=True, capture_output=True).stdout
+        r = 'TEST'
+        set_key(ENV_PATH, 'REPO', r)
+    elif git_cmd == 'user':
+        subprocess.run([ 'gh', 'auth', 'status', '--active'])
+        
     elif git_cmd == 'reset_gix':
         #TODO
         subprocess.run(['git', 'config', '--global', 'user.name', '"' + os.environ.get('OG_USERNAME') + '"' ])

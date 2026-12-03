@@ -158,4 +158,4 @@ twine upload --repository gix dist/* --verbose
 
 
 # Create a remote repository from the current directory
-$ gh repo create my-project --private --source=. --remote=upstream
+$ gh repo create my-project --public --source=. --remote=upstream
