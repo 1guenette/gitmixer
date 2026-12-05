@@ -45,8 +45,6 @@ def process(cmd_list:list[str]):
         #TODO
         account_id = random_id_generator()
         account_email = f'{account_id}@{account_id}.com'
-        print("--------")
-        print(get_key(ENV_PATH, "REPO"))
         registration.set_account('github.com/' + get_key(ENV_PATH, "REPO"))
         subprocess.run(["git"] + cmd_list)
         subprocess.run(['git', 'config', '--global', 'user.name', account_id])
@@ -70,10 +68,6 @@ def process(cmd_list:list[str]):
         print("REPO: " + repo)
         set_key(ENV_PATH, 'REPO', repo)
         registration.init_account_collab(repo=repo)
-    elif git_cmd == 'test':
-        #x = subprocess.run([ 'git', 'remote', 'get-url', '--all', 'origin'], text=True, capture_output=True).stdout
-        r = 'TEST'
-        set_key(ENV_PATH, 'REPO', r)
     elif git_cmd == 'user':
         subprocess.run([ 'gh', 'auth', 'status', '--active'])
         
