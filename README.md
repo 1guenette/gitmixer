@@ -80,6 +80,7 @@ git rebase --continue
 
 Dev notes
 ——————
+```
 Steps to gen key: 
     Windows: ssh-keygen -t ed25519 -f "$env:USERPROFILE\.ssh\id_[PROFILENAME]_ed25519" -N '""'
     Mac: ssh-keygen -t ed25519 -C "[PROFILENAME]@proton.me" -f ~/.ssh/id_[PROFILENAME] -N ""
@@ -96,40 +97,13 @@ Steps to gen key:
 
 subprocess.run( ['git', 'commit', '--amend', "--author=\"gix <gix@gix.com>\"", "--no-edit"])
         subprocess.run(['git', 'commit', '--amend', '--author=gix <gix@gix.com>', '--no-edit'])
+```
 
-
+```
 gh auth login
 gh ssh-key add ~/.ssh/id_[PROFILENAME]_ed25519.pub --title "My Laptop"
+```
 
-
-//Test ex
-import os
-import requests
-
-def upload_ssh_key_api(token, key_path, title):
-    # Expand user paths like ~/.ssh/
-    expanded_path = os.path.expanduser(key_path)
-    
-    with open(expanded_path, "r") as f:
-        public_key_content = f.read().strip()
-
-    url = "https://api.github.com/user/keys"
-    headers = {
-        "Authorization": f"Bearer {token}",
-        "Accept": "application/vnd.github+json",
-        "X-GitHub-Api-Version": "2022-11-28"
-    }
-    payload = {
-        "title": title,
-        "key": public_key_content
-    }
-
-    response = requests.post(url, json=payload, headers=headers)
-
-    if response.status_code == 201:
-        print(f"Successfully added key: {response.json().get('title')}")
-    else:
-        print(f"Failed to add key: {response.status_code} - {response.text}")
 
 # Example usage (Requires a GitHub Personal Access Token with 'admin:public_key' scope)
 GITHUB_TOKEN = "your_personal_access_token"
@@ -146,9 +120,6 @@ ________________________________________________________________________________
 | MODE                                      | Remote or local                                                           |
 
 
-        # ssh-keygen -t ed25519 -C "[PROFILENAME]@proton.me" -f ~/.ssh/id_[PROFILENAME] -N ""
-        # account.
-        #subprocess.run(['ssh-keygen', '-t', 'ed25519', '-C', account.get('email'), '-f',  '~/.ssh/id_' + account['username'], '-N', '""' ])
 
 
 
