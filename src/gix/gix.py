@@ -14,12 +14,6 @@ from dotenv import get_key, set_key
 ENV_PATH = '.env'
 def main():
     parser = argparse.ArgumentParser(prog="gix", description="Git mixer utility")
-
-    ##Connect to github
-    # auth = Auth.Token(os.environ.get('ACCOUNT_TOKEN'))
-    # g = Github(auth=auth)
-    # user = g.get_user().login
-    # # Forward all commands for git
     
     parser.add_argument(
         "arg",
@@ -32,8 +26,6 @@ def main():
     print(f"******Main argument: {parsed_args}")
     process(parsed_args.arg)
     
-    # for repo in g.get_user().get_repos():
-    #     print(repo.name)
 def random_id_generator():
     return ''.join(random.choice(string.ascii_uppercase + string.digits) for _ in range(6))
 
@@ -42,7 +34,6 @@ def process(cmd_list:list[str]):
     account_id = random_id_generator()
     account_email = f'{account_id}@{account_id}.com'
     if git_cmd == 'commit':
-        #TODO
         account_id = random_id_generator()
         account_email = f'{account_id}@{account_id}.com'
         registration.set_account('github.com/' + get_key(ENV_PATH, "REPO"))
@@ -57,15 +48,14 @@ def process(cmd_list:list[str]):
         if cfg == "set" and key in ['hide_author', 'local']:
             set_key(ENV_PATH, key, val)
         elif cfg == 'get':
-            #print(environ.get(key))
             print(get_key(ENV_PATH, key))
     elif git_cmd == 'init':
         subprocess.run(["git"] + cmd_list)
-        registration.init_git_project('test_project')
+        dir = subprocess.run(['pwd'], text=True, capture_output=True).stdout 
+        project_name = dir[dir.rfind('/')+1:].strip()
+        registration.init_git_project(project_name)
         remote_branch = subprocess.run([ 'git', 'remote', 'get-url', '--all', 'origin'], text=True, capture_output=True).stdout 
-        print("PROJECT: " + remote_branch)
         repo = remote_branch[remote_branch.index(".com/")+5:].strip()
-        print("REPO: " + repo)
         set_key(ENV_PATH, 'REPO', repo)
         registration.init_account_collab(repo=repo)
     elif git_cmd == 'user':

@@ -26,20 +26,16 @@ def init_account_collab(repo: str, accounts:list = accounts, admin: bool = True 
     register_list = list(filter(lambda x: x['username'] != ACCOUNT_MASTER['username'], accounts))
 
     #Login with primary account
-    primary_login_cmd = ['echo', f'{ACCOUNT_MASTER['pat']}', '|',  'gh', 'auth', 'login', '--with-token']
+    primary_login_cmd = ['gh', 'auth', 'switch', '--user',  f'{ACCOUNT_MASTER['username']}']
     subprocess.run(primary_login_cmd)
     
     #Traverse through secondary accounts and invite secoondry users to project
     #TODO: Randomize original owner boolean
     for account in register_list:
         logging.info(f"-----Registering {account['username']}")
-  
-        # ##TODO: set project                                                                '/repos/1guenette/test_project.git/collaborators/gix-user'
         cmd = ['gh', 'api', '--method', 'PUT', '-H', 'Accept: application/vnd.github+json', f'/repos/{repo[:-4]}/collaborators/{account['username']}'] 
-
         try:
-            x = subprocess.run(cmd, text=True, capture_output=True)
-            print(x)
+            subprocess.run(cmd, text=True, capture_output=True)
         except Exception as e:
             logging.error(f'ERR: {account['username']} {e}')
         
@@ -63,7 +59,6 @@ def init_account_collab(repo: str, accounts:list = accounts, admin: bool = True 
         )
         ##TODO: implement error handling
         invites = json.loads(result_invite.stdout)#[0].get('id')
-        #if(len(invites) >0):
         for inv in invites: ##TODO: accept only invite that was just created
             #TODO: filter by only gix invite
             proj_id = inv.get('id')
@@ -74,7 +69,7 @@ def init_account_collab(repo: str, accounts:list = accounts, admin: bool = True 
                         capture_output=True,
                     )
             print(f"{account['username']} ACCEPTED INVITE")
-            print("XXXX____")
+    subprocess.run(primary_login_cmd)
 
 def init_git_project(project_name: str):
    cmd = [ 'gh', 'repo', 'create', project_name, '--public', '--source=.', '--remote=origin']
