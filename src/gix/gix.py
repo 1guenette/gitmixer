@@ -52,9 +52,6 @@ def process(cmd_list:list[str]):
             print(get_key(ENV_PATH, key))
     elif git_cmd == 'init':
         subprocess.run(["git"] + cmd_list)
-        dir = subprocess.run(['pwd'], text=True, capture_output=True).stdout 
-        project_name = dir[dir.rfind('/')+1:].strip()
-        registration.init_git_project(project_name)
         remote_branch = subprocess.run([ 'git', 'remote', 'get-url', '--all', 'origin'], text=True, capture_output=True).stdout 
         repo = remote_branch[remote_branch.index(".com/")+5:].strip()
         set_key(ENV_PATH, 'REPO', repo)

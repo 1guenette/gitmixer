@@ -5,6 +5,7 @@ import pandas as pd
 from pathlib import Path
 import subprocess
 import logging
+from dotenv import get_key, set_key
 # 1. Configure the logging settings
 logging.basicConfig(
     level=logging.INFO,
@@ -14,23 +15,42 @@ logging.basicConfig(
 # 2. Create the logger instance
 logger = logging.getLogger(__name__)
 
-accounts = json.loads(Path('/Users/sguenette/research/gitmixer/accounts_local.json').read_text(encoding="utf-8"))
+accounts = json.loads(Path('/Users/sguenette/research/gitmixer/accounts_local.json').read_text(encoding="utf-8")) #TODO: set to relative path
 owner_uname = os.environ.get('PRIMARY_ACCOUNT') or accounts[0]['username']
 ACCOUNT_MASTER = list(filter(lambda x: x['username'] == owner_uname,  accounts))[0]
+
+
 
 def init_info():
     ['git','remote', 'set-url', 'origin', f'https://{accounts[loc]['username']}:{accounts[loc]['pat']}@{origin}']
 
+def set_owner(rand_owner: bool):
+    register_list = None
+    primary_user = None
+    if (rand_owner == False):
+        primary_user = ACCOUNT_MASTER
+        register_list = list(filter(lambda x: x['username'] != primary_user['username'], accounts))
+    else:
+        loc = randint(0,len(accounts)-1)
+        primary_user =  accounts[loc]
+        register_list = list(filter(lambda x: x['username'] != primary_user['username'], accounts))
+    print(f'Project owner: {primary_user['username']}')
+    return {'contributor_list': register_list, 'owner': primary_user}
 
-def init_account_collab(repo: str, accounts:list = accounts, admin: bool = True ):
-    register_list = list(filter(lambda x: x['username'] != ACCOUNT_MASTER['username'], accounts))
+
+def init_account_collab(repo: str, accounts:list = accounts, admin: bool = True, randomize_owner: bool = False ):
+    register_info = set_owner(randomize_owner)
+
+    dir = subprocess.run(['pwd'], text=True, capture_output=True).stdout 
+    project_name = dir[dir.rfind('/')+1:].strip()
+    init_git_project(project_name)
 
     #Login with primary account
-    primary_login_cmd = ['gh', 'auth', 'switch', '--user',  f'{ACCOUNT_MASTER['username']}']
+    primary_login_cmd = ['gh', 'auth', 'switch', '--user',  f'{register_info['owner']['username']}']
     subprocess.run(primary_login_cmd)
     
     #Traverse through secondary accounts and invite secoondry users to project
-    #TODO: Randomize original owner boolean
+    register_list = register_info['contributor_list']    
     for account in register_list:
         logging.info(f"-----Registering {account['username']}")
         cmd = ['gh', 'api', '--method', 'PUT', '-H', 'Accept: application/vnd.github+json', f'/repos/{repo[:-4]}/collaborators/{account['username']}'] 
