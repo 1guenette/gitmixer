@@ -19,8 +19,6 @@ accounts = json.loads(Path('/Users/sguenette/research/gitmixer/accounts_local.js
 owner_uname = os.environ.get('PRIMARY_ACCOUNT') or accounts[0]['username']
 ACCOUNT_MASTER = list(filter(lambda x: x['username'] == owner_uname,  accounts))[0]
 
-
-
 def init_info():
     ['git','remote', 'set-url', 'origin', f'https://{accounts[loc]['username']}:{accounts[loc]['pat']}@{origin}']
 
