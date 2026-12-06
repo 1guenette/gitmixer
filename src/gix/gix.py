@@ -34,9 +34,12 @@ def process(cmd_list:list[str]):
     account_id = random_id_generator()
     account_email = f'{account_id}@{account_id}.com'
     if git_cmd == 'commit':
-        account_id = random_id_generator()
-        account_email = f'{account_id}@{account_id}.com'
-        registration.set_account('github.com/' + get_key(ENV_PATH, "REPO"))
+        account = registration.set_account('github.com/' + get_key(ENV_PATH, "REPO"))
+        account_id = account.get('username')
+        account_email = account.get('email')
+        if(get_key(ENV_PATH, "MASKING") or False):
+            account_id = random_id_generator()
+            account_email = f'{account_id}@{account_id}.com'
         subprocess.run(["git"] + cmd_list)
         subprocess.run(['git', 'config', '--global', 'user.name', account_id])
         subprocess.run(['git', 'config', '--global', 'user.email', account_email])
