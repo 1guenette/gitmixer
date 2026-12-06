@@ -35,7 +35,7 @@ def process(cmd_list:list[str]):
         account = registration.set_account('github.com/' + get_key(ENV_PATH, "REPO"))
         account_id = account.get('username')
         account_email = account.get('email')
-        if(get_key(ENV_PATH, "MASKING") or False):
+        if(get_key(ENV_PATH, "MASKING") in ('true', 'True') or False):
             print("HEHEHEHEHE")
             account_id = random_id_generator()
             account_email = f'{account_id}@{account_id}.com'
