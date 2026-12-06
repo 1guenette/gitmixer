@@ -2,11 +2,13 @@
 An open-source terminal library for anonymizing programming contributions 
 
 # Our mission
-In an age of mass surveillance. Developers, hackers, researchers, and activists are vulnerable to privacy violations committed by companies and draconian laws that lack the understanding of software development research making up the very work they pursue.
-These proseuctions become far more frequent as more information gets tracked across major institutions and big tech companies amendable to
-any demands of government institutions. While this is well known among online instutions like social media and user tracking, software repositories are no different.
-The vast majority of developer projects are tracked by either Github (owned by Microsoft) or Gitlab (owned by Google) presenting little trust in developer privacy.
-With this, we believe anaonymity is more important than ever and should not inconvenience developers through boycotts. Much in the way people deserve anonymity on the internet, developers deserve anonymity in their development.
+## Introduction
+
+We live in an age of pervasive surveillance. Developers, security researchers, and activists increasingly face privacy violations from both corporate data collection and laws that fail to account for how their software research actually works. Legal and extralegal pressure on this community is growing, and it grows with the amount of data that large institutions and technology companies collect and retain.
+
+Software development is no exception to this phenomenon. The majority of open-source and private projects are hosted on a small number of centralized platforms, chiefly GitHub (owned by Microsoft) and GitLab (influenced by Alphabet). These platforms tie code, commit history, and activity to persistent identities, and they are subject to legal demands and policy changes outside developers' control. Developers who rely on them must trust that their data will be handled in their interest, and that trust is not always maintained.
+
+We believe anonymity in development matters more than ever, and that protecting it should not require developers to give up convenient, modern tooling or abandon the platforms where their communities already live. Just as people deserve anonymity online, developers deserve anonymity in how they build and share their work.
 
 # Misinformation brings anonymity
 Gix is an addon library to git, anonymizing developer contributions by mixeing authorship with a pool of other users; allowing abstraction and obfuscation.
@@ -144,7 +146,7 @@ ________________________________________________________________________________
 | MODE                                      | Remote or local                                                           |
 
 
-# ssh-keygen -t ed25519 -C "[PROFILENAME]@proton.me" -f ~/.ssh/id_[PROFILENAME] -N ""
+        # ssh-keygen -t ed25519 -C "[PROFILENAME]@proton.me" -f ~/.ssh/id_[PROFILENAME] -N ""
         # account.
         #subprocess.run(['ssh-keygen', '-t', 'ed25519', '-C', account.get('email'), '-f',  '~/.ssh/id_' + account['username'], '-N', '""' ])
 
