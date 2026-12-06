@@ -36,7 +36,6 @@ def process(cmd_list:list[str]):
         account_id = account.get('username')
         account_email = account.get('email')
         if(get_key(ENV_PATH, "MASKING") in ('true', 'True') or False):
-            print("HEHEHE")
             account_id = random_id_generator()
             account_email = f'{account_id}@{account_id}.com'
         subprocess.run(["git"] + cmd_list)
