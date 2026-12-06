@@ -12,3 +12,4 @@ src/gix/gix_cli/__pycache__/
 src/gix/gix_cli/__pycache__/cmd_gix.cpython-314.pyc
 account_instruction_set
 src/gix/gix_cli/__pycache__/*
+src/gix/scripts/__pycache__/
