@@ -51,7 +51,6 @@ def init_account_collab(repo: str, accounts:list = accounts, admin: bool = True 
         )
         if result.returncode != 0:
             logging.warning(f"Failed to auth {account.get('name', '?')}: {result.stderr}")
-        #TODO: Accept project
         result_invite = subprocess.run(
             ['gh', 'api', '--method', 'GET', 'user/repository_invitations'],
             text=True,
@@ -74,7 +73,7 @@ def init_account_collab(repo: str, accounts:list = accounts, admin: bool = True 
 def init_git_project(project_name: str):
    cmd = [ 'gh', 'repo', 'create', project_name, '--public', '--source=.', '--remote=origin']
    subprocess.run(cmd)
-   
+
 #Sets random account for commit author anonymization
 def set_account(origin: str):
     loc = randint(0,len(accounts)-1)
