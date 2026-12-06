@@ -21,8 +21,6 @@ def main():
         help="Additional arguments",
     )
     parsed_args = parser.parse_args()
-
-
     print(f"******Main argument: {parsed_args}")
     process(parsed_args.arg)
     

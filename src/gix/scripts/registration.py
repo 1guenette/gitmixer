@@ -74,6 +74,7 @@ def init_account_collab(repo: str, accounts:list = accounts, admin: bool = True 
 def init_git_project(project_name: str):
    cmd = [ 'gh', 'repo', 'create', project_name, '--public', '--source=.', '--remote=origin']
    subprocess.run(cmd)
+   
 #Sets random account for commit author anonymization
 def set_account(origin: str):
     loc = randint(0,len(accounts)-1)
