@@ -44,8 +44,8 @@ def process(cmd_list:list[str]):
     elif git_cmd == 'config':
         cfg = cmd_list[1]
         key = cmd_list[2]
-        val = cmd_list[2]
-        if cfg == "set" and key in ['hide_author', 'local']:
+        val = cmd_list[3]
+        if cfg == "set":
             set_key(ENV_PATH, key, val)
         elif cfg == 'get':
             print(get_key(ENV_PATH, key))
