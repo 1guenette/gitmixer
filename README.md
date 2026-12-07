@@ -98,16 +98,14 @@ upload_ssh_key_api(GITHUB_TOKEN, "~/.ssh/id_ed25519.pub", "API Uploaded Key")
 
 ### Environment variables
 _________________________________________________________________________________________________________________________
-| Variable                                  | Description                                                               |
--------------------------------------------------------------------------------------------------------------------------
-| PRIMARY_USER                              |  The primary user account                                                 |   
-| MACHINE                                   | Computer type (Mac Linux or PC)                                           |
-| SQL_DB_NAME                               | The name of the master SQL                                                |
-| LOCAL_ANON                                | Boolean on whether local username and email are wiped or use account pool |
-| MODE                                      | Remote or local                                                           |
 
-
-
+| Variable | Type | Description |
+| -------- | -------- | -------- |
+| PRIMARY_USER | string | The primary user account   |
+| MACHINE | enum | Computer type (Mac Linux or PC)    |
+| SQL_DB_NAME | string | The name of the master SQL  |
+| LOCAL_ANON | bool | whether local username and email are wiped or use account pool |
+| MODE | enum | Remote or local |
 
 
 ## Uploading new version 
