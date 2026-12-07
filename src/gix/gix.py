@@ -14,7 +14,6 @@ from dotenv import get_key, set_key
 ENV_PATH = '.env'
 def main():
     parser = argparse.ArgumentParser(prog="gix", description="Git mixer utility")
-    
     parser.add_argument(
         "arg",
         nargs=argparse.REMAINDER,
@@ -58,7 +57,6 @@ def process(cmd_list:list[str]):
         registration.init_account_collab(repo=repo)
     elif git_cmd == 'user':
         subprocess.run([ 'gh', 'auth', 'status', '--active'])
-        
     elif git_cmd == 'reset_gix':
         #TODO
         subprocess.run(['git', 'config', '--global', 'user.name', '"' + os.environ.get('OG_USERNAME') + '"' ])
